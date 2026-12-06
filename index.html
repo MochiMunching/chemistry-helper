@@ -90,6 +90,24 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .rbtn { font: 500 0.78rem var(--mono); font-variant-numeric: tabular-nums; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
 .rbtn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .rbtn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.rbtn i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: var(--blk); margin-right: 6px; }
+.table.by-block .el { background: var(--blk); }
+.bnote { max-width: 1180px; margin: 22px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+@media (max-width: 760px) { .bnote { grid-template-columns: minmax(0, 1fr); } }
+.bnote h2 { grid-column: 1 / -1; margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+.bnote h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin: 0 0 8px; }
+.bnote .tbl { overflow-x: auto; }
+.bnote table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 10px; }
+.bnote th, .bnote td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bnote th { font-weight: 500; color: var(--muted); font-size: 0.75rem; }
+.bnote td:nth-child(3) { font-variant-numeric: tabular-nums; }
+.bnote .bl { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.bnote .bl i { width: 10px; height: 10px; border-radius: 2px; background: var(--blk); }
+.bnote p, .bnote li { font-size: 0.86rem; line-height: 1.5; margin: 0 0 8px; }
+.bnote ul { margin: 0; padding-left: 18px; }
+.bnote .small { font-size: 0.78rem; color: var(--muted); }
+.bnote .order { font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; overflow-wrap: anywhere; }
+.bnote sup { font-size: 0.65em; line-height: 0; }
 .flash { max-width: 1180px; margin: 32px auto 0; border-top: 1px solid var(--line); padding-top: 22px; }
 .flash h2 { font-size: 1.35rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
 .flash > p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
@@ -182,8 +200,8 @@ html { scroll-behavior: smooth; }
 <header>
   <div>
     <h1>Periodic Table of the Elements</h1>
-    <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category or a number range to highlight it.</p>
-    <nav class="jump" aria-label="Sections"><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#ions">Cations and anions</a></nav>
+    <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category, a number range or a block to highlight it.</p>
+    <nav class="jump" aria-label="Sections"><a href="#blocks-note">s, p, d, f blocks</a><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#ions">Cations and anions</a></nav>
   </div>
   <div class="theme" role="group" aria-label="Color theme">
     <button type="button" id="theme-system" data-theme-choice="system" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
@@ -192,7 +210,43 @@ html { scroll-behavior: smooth; }
   </div>
 </header>
 <div class="ranges" id="ranges" role="group" aria-label="Highlight elements by atomic number"><span>Highlight by atomic number</span></div>
+<div class="ranges" id="blocks" role="group" aria-label="Highlight elements by block"><span>Highlight by block</span>
+  <button class="rbtn" type="button" id="blk-off" data-blk="" aria-pressed="true">Off</button>
+  <button class="rbtn" type="button" id="blk-s" data-blk="s" aria-pressed="false" style="--blk:var(--c-alkali)"><i></i>s block</button>
+  <button class="rbtn" type="button" id="blk-p" data-blk="p" aria-pressed="false" style="--blk:var(--c-nonmetal)"><i></i>p block</button>
+  <button class="rbtn" type="button" id="blk-d" data-blk="d" aria-pressed="false" style="--blk:var(--c-transition)"><i></i>d block</button>
+  <button class="rbtn" type="button" id="blk-f" data-blk="f" aria-pressed="false" style="--blk:var(--c-lanthanide)"><i></i>f block</button>
+  <button class="rbtn" type="button" id="blk-all" data-blk="all" aria-pressed="false">Color all blocks</button>
+</div>
 <div class="scroller"><div class="table" id="table"></div></div>
+<section class="bnote" id="blocks-note" aria-labelledby="bn-title">
+  <h2 id="bn-title">Reading the table by s, p, d and f blocks</h2>
+  <div>
+    <h3>The four blocks</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Block</th><th>Where</th><th>Width</th><th>Number in front (n)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="bl" style="--blk:var(--c-alkali)"><i></i>s</span></td><td>Groups 1–2, plus helium</td><td>2</td><td>Row number</td></tr>
+        <tr><td><span class="bl" style="--blk:var(--c-nonmetal)"><i></i>p</span></td><td>Groups 13–18</td><td>6</td><td>Row number</td></tr>
+        <tr><td><span class="bl" style="--blk:var(--c-transition)"><i></i>d</span></td><td>Groups 3–12 (transition metals)</td><td>10</td><td>Row − 1</td></tr>
+        <tr><td><span class="bl" style="--blk:var(--c-lanthanide)"><i></i>f</span></td><td>The two bottom rows</td><td>14</td><td>Row − 2</td></tr>
+      </tbody>
+    </table></div>
+    <p>Each block is as wide as the number of electrons its subshell holds. The block letter is the ℓ quantum number: s = 0, p = 1, d = 2, f = 3. So row 4 fills 4s, then 3d, then 4p.</p>
+    <p class="small">This table puts lanthanum through lutetium and actinium through lawrencium in the bottom rows, so those rows show 15 elements. Chemists still debate whether La and Ac, or Lu and Lr, belong in the d block.</p>
+  </div>
+  <div>
+    <h3>Writing an electron configuration</h3>
+    <p>Start at hydrogen and read left to right, row by row, writing each block you pass through until you reach your element:</p>
+    <p class="order">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p → 7s → 5f → 6d → 7p</p>
+    <p>Example: iron is in row 4, the sixth column of the d block. Rows 1–3 fill completely, then row 4 adds 4s<sup>2</sup> and 3d<sup>6</sup>. So Fe is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>6</sup>, or [Ar] 4s<sup>2</sup> 3d<sup>6</sup> using the noble gas from the row above.</p>
+    <ul>
+      <li>An element's column inside its block is the number of electrons in its last subshell: chlorine is the fifth column of the p block in row 3, so it ends in 3p<sup>5</sup>.</li>
+      <li>For s- and p-block elements, the valence electrons are the s and p electrons in the outermost row. Every Group 17 element has 7.</li>
+      <li>Exceptions to know: Cr is [Ar] 4s<sup>1</sup> 3d<sup>5</sup> and Cu is [Ar] 4s<sup>1</sup> 3d<sup>10</sup>, because a half-full or full d subshell is extra stable.</li>
+    </ul>
+  </div>
+</section>
 <p class="note">Atomic masses in u (standard atomic weight; mass number of the most stable isotope for radioactive elements). Electronegativity on the Pauling scale. Properties of elements 104–118 are largely predicted.</p>
 <section class="flash" id="flashcards" aria-labelledby="fc-title">
   <h2 id="fc-title">Flashcards</h2>
@@ -603,12 +657,16 @@ const g = document.createElement("div"); g.className = "gap-row"; g.style.gridRo
   d.style.gridRow = r; d.style.gridColumn = "1 / 3"; table.appendChild(d);
 });
 
+const BLOCK_COLOR = { s: "alkali", p: "nonmetal", d: "transition", f: "lanthanide" };
 els.forEach(e => {
   const [row, col] = place(e.z);
   e.group = group(e.z, row, col); e.period = period(e.z, row);
+  e.block = row >= 9 ? "f" : (col <= 2 || e.z === 2) ? "s" : col >= 13 ? "p" : "d";
+  e.sub = `${e.period - { s: 0, p: 0, d: 1, f: 2 }[e.block]}${e.block}`;
   const b = document.createElement("button");
   b.type = "button"; b.className = "el"; b.dataset.z = e.z; b.dataset.cat = e.cat;
   b.style.gridRow = row; b.style.gridColumn = col; b.style.setProperty("--cat", `var(--c-${e.cat})`);
+  b.style.setProperty("--blk", `var(--c-${BLOCK_COLOR[e.block]})`);
   b.setAttribute("aria-label", `${e.name}, ${e.sym}, atomic number ${e.z}`);
   b.innerHTML = `<span class="z">${e.z}</span><span class="sym">${e.sym}</span><span class="nm">${e.name}</span>`;
   e.node = b; table.appendChild(b);
@@ -621,6 +679,7 @@ function fill(e) {
     <dt>Atomic number</dt><dd>${e.z}</dd>
     <dt>Atomic mass</dt><dd>${e.mass} u</dd>
     <dt>Group · Period</dt><dd>${e.group} · ${e.period}</dd>
+    <dt>Block</dt><dd>${e.block} block (fills ${e.sub})</dd>
     <dt>Electron config.</dt><dd>${e.config.replace(/([spdf])(\d+)/g, "$1<sup>$2</sup>")}</dd>
     <dt>Electronegativity</dt><dd>${e.en || "n/a"}</dd>
     <dt>State at 20 °C</dt><dd>${e.phase}</dd>
@@ -664,17 +723,23 @@ table.addEventListener("focusout", () => hide());
 document.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" && !ev.target.closest(".el")) hide(); });
 addEventListener("scroll", () => { if (!tip.hidden && active) { const r = active.getBoundingClientRect(); position(r.right, r.top); } }, true);
 
-let cur = null, range = null;
+let cur = null, range = null, blk = null;
 function apply() {
   document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.cat === cur)));
-  document.querySelectorAll(".rbtn").forEach(b => b.setAttribute("aria-pressed", String(range ? b.dataset.lo == range[0] : b.dataset.lo === "")));
-  table.classList.toggle("filtering", !!(cur || range));
-  els.forEach(e => e.node.classList.toggle("match", cur ? e.cat === cur : !!range && e.z >= range[0] && e.z <= range[1]));
+  document.querySelectorAll("#ranges .rbtn").forEach(b => b.setAttribute("aria-pressed", String(range ? b.dataset.lo == range[0] : b.dataset.lo === "")));
+  document.querySelectorAll("#blocks .rbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.blk === (blk || ""))));
+  table.classList.toggle("by-block", !!blk);
+  table.classList.toggle("filtering", !!(cur || range || (blk && blk !== "all")));
+  els.forEach(e => e.node.classList.toggle("match", cur ? e.cat === cur : range ? e.z >= range[0] && e.z <= range[1] : !!blk && e.block === blk));
 }
 function toggleCat(chip) {
   const cat = chip.dataset.cat;
-  cur = cur === cat ? null : cat; range = null; apply();
+  cur = cur === cat ? null : cat; range = null; blk = null; apply();
 }
+document.querySelectorAll("#blocks .rbtn").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.blk || null;
+  blk = blk === v ? null : v; cur = null; range = null; apply();
+}));
 const ranges = document.getElementById("ranges");
 const sets = [["", "", "Off"]];
 for (let lo = 1; lo <= 118; lo += 20) { const hi = Math.min(lo + 19, 118); sets.push([lo, hi, `${lo}–${hi}`]); }
@@ -682,7 +747,7 @@ sets.forEach(([lo, hi, label]) => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "rbtn"; b.id = `range-${lo || "off"}`; b.dataset.lo = lo; b.dataset.hi = hi; b.textContent = label;
   b.setAttribute("aria-pressed", String(lo === ""));
-  b.addEventListener("click", () => { range = lo === "" || (range && range[0] === lo) ? null : [lo, hi]; cur = null; apply(); });
+  b.addEventListener("click", () => { range = lo === "" || (range && range[0] === lo) ? null : [lo, hi]; cur = null; blk = null; apply(); });
   ranges.appendChild(b);
 });
 
