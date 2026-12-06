@@ -183,7 +183,7 @@ html { scroll-behavior: smooth; }
   <div>
     <h1>Periodic Table of the Elements</h1>
     <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category or a number range to highlight it.</p>
-    <nav class="jump" aria-label="Sections"><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#cations">Cations</a></nav>
+    <nav class="jump" aria-label="Sections"><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#ions">Cations and anions</a></nav>
   </div>
   <div class="theme" role="group" aria-label="Color theme">
     <button type="button" id="theme-system" data-theme-choice="system" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
@@ -245,37 +245,35 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 </section>
-<section class="cat-sec" id="cations" aria-labelledby="cat-title">
-  <h2 id="cat-title">Cations</h2>
-  <p>Cations are positive ions. Learn the common ones by name, symbol and charge: study the list, then quiz yourself. Turn on "Hide names" to test yourself on the list, and tap a tile to check it.</p>
+<section class="cat-sec" id="ions" aria-labelledby="cat-title">
+  <h2 id="cat-title">Ions</h2>
+  <p>Learn the common cations (positive ions) and anions (negative ions) by name, formula and charge. Read the rules, study the list, then quiz yourself. Turn on "Hide names" to test yourself on the list, and tap a tile to check it.</p>
   <div class="rules">
-    <div class="rule" style="--cat:var(--c-alkali)"><b><i></i>Group 1 is always 1+</b>Hydrogen and the alkali metals lose one electron: H<sup>+</sup>, Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>.</div>
-    <div class="rule" style="--cat:var(--c-alkaline)"><b><i></i>Group 2 is always 2+</b>The alkaline earth metals lose two electrons: Mg<sup>2+</sup>, Ca<sup>2+</sup>, Ba<sup>2+</sup>.</div>
-    <div class="rule" style="--cat:var(--c-post)"><b><i></i>Memorize these four</b>Al<sup>3+</sup>, Zn<sup>2+</sup>, Ag<sup>+</sup> and Cd<sup>2+</sup> form only one cation, so their names never need a Roman numeral.</div>
-    <div class="rule" style="--cat:var(--c-transition)"><b><i></i>More than one charge</b>Write the charge as a Roman numeral: Fe<sup>2+</sup> is iron(II), Fe<sup>3+</sup> is iron(III). Older names use -ous for the lower charge and -ic for the higher: ferrous, ferric.</div>
-    <div class="rule" style="--cat:var(--c-nonmetal)"><b><i></i>Polyatomic cations</b>Ammonium (NH<sub>4</sub><sup>+</sup>) and hydronium (H<sub>3</sub>O<sup>+</sup>) are groups of atoms that share one charge.</div>
+    <div class="rule" data-kind="cat" style="--cat:var(--c-alkali)"><b><i></i>Group 1 is always 1+</b>Hydrogen and the alkali metals lose one electron: H<sup>+</sup>, Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>.</div>
+    <div class="rule" data-kind="cat" style="--cat:var(--c-alkaline)"><b><i></i>Group 2 is always 2+</b>The alkaline earth metals lose two electrons: Mg<sup>2+</sup>, Ca<sup>2+</sup>, Ba<sup>2+</sup>.</div>
+    <div class="rule" data-kind="cat" style="--cat:var(--c-post)"><b><i></i>Memorize these four</b>Al<sup>3+</sup>, Zn<sup>2+</sup>, Ag<sup>+</sup> and Cd<sup>2+</sup> form only one cation, so their names never need a Roman numeral.</div>
+    <div class="rule" data-kind="cat" style="--cat:var(--c-transition)"><b><i></i>More than one charge</b>Write the charge as a Roman numeral: Fe<sup>2+</sup> is iron(II), Fe<sup>3+</sup> is iron(III). Older names use -ous for the lower charge and -ic for the higher: ferrous, ferric.</div>
+    <div class="rule" data-kind="cat" style="--cat:var(--c-nonmetal)"><b><i></i>Polyatomic cations</b>Ammonium (NH<sub>4</sub><sup>+</sup>) and hydronium (H<sub>3</sub>O<sup>+</sup>) are groups of atoms that share one charge.</div>
+    <div class="rule" data-kind="an" style="--cat:var(--c-halogen)"><b><i></i>One-atom anions end in <span style="white-space:nowrap">-ide</span></b>Group 17 is 1−, Group 16 is 2−, Group 15 is 3−: Cl<sup>−</sup> chloride, O<sup>2−</sup> oxide, N<sup>3−</sup> nitride.</div>
+    <div class="rule" data-kind="an" style="--cat:var(--c-lanthanide)"><b><i></i>-ate and -ite</b>The -ite ion has one less oxygen than the -ate ion, with the same charge: NO<sub>3</sub><sup>−</sup> nitrate, NO<sub>2</sub><sup>−</sup> nitrite; SO<sub>4</sub><sup>2−</sup> sulfate, SO<sub>3</sub><sup>2−</sup> sulfite.</div>
+    <div class="rule" data-kind="an" style="--cat:var(--c-lanthanide)"><b><i></i>per- and hypo-</b>Chlorine shows the whole series: ClO<sub>4</sub><sup>−</sup> perchlorate, ClO<sub>3</sub><sup>−</sup> chlorate, ClO<sub>2</sub><sup>−</sup> chlorite, ClO<sup>−</sup> hypochlorite. Bromine and iodine follow the same pattern.</div>
+    <div class="rule" data-kind="an" style="--cat:var(--c-metalloid)"><b><i></i>Adding hydrogen</b>Each hydrogen added makes the charge one less negative: PO<sub>4</sub><sup>3−</sup>, HPO<sub>4</sub><sup>2−</sup> hydrogen phosphate, H<sub>2</sub>PO<sub>4</sub><sup>−</sup> dihydrogen phosphate. "Bi-" also means one hydrogen: HCO<sub>3</sub><sup>−</sup> is bicarbonate.</div>
+    <div class="rule" data-kind="an" style="--cat:var(--c-actinide)"><b><i></i>Memorize these</b>Hydroxide OH<sup>−</sup>, cyanide CN<sup>−</sup>, acetate C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>, permanganate MnO<sub>4</sub><sup>−</sup>, dichromate Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> and the others in this group don't follow a naming pattern.</div>
   </div>
   <div class="fc-controls">
-    <label for="cq-set">Ions<select id="cq-set">
-      <option value="all">All common cations (35)</option>
-      <option value="g1">Group 1 and hydrogen (6)</option>
-      <option value="g2">Group 2 (5)</option>
-      <option value="fixed">Other fixed-charge metals (4)</option>
-      <option value="var">Metals with more than one charge (18)</option>
-      <option value="poly">Polyatomic cations (2)</option>
-    </select></label>
+    <label for="cq-set">Ions<select id="cq-set"></select></label>
     <label for="cq-mode">Quiz type<select id="cq-mode">
       <option value="n2f">Name → Formula and charge</option>
       <option value="f2n">Formula → Name</option>
       <option value="mix">Mixed</option>
     </select></label>
-    <label class="fc-check" for="cq-old"><input type="checkbox" id="cq-old">Include older names (ferrous, cupric…)</label>
+    <label class="fc-check" for="cq-old"><input type="checkbox" id="cq-old">Include other names (ferrous, bicarbonate…)</label>
     <label class="fc-check" for="cq-hide"><input type="checkbox" id="cq-hide">Hide names in the list</label>
   </div>
   <div class="cat-grid">
     <div class="ion-list" id="ion-list"></div>
     <div class="cq" aria-labelledby="cq-title">
-      <h3 id="cq-title">Cation quiz</h3>
+      <h3 id="cq-title">Ion quiz</h3>
       <div id="cq-play">
         <div class="q-box">
           <div class="q-top"><span id="cq-progress"></span><span id="cq-score"></span></div>
@@ -793,10 +791,19 @@ qEl("q-retry").addEventListener("click", () => { quizStart(qMissed.slice().sort(
 qEl("q-restart").addEventListener("click", () => { quizStart(deck); qEl("q-input").focus(); });
 fillSets();
 
-// Cations: base formula, charge, group, names (first is preferred), older -ous/-ic names, note
-const CAT_GROUPS = { g1: "Group 1 and hydrogen", g2: "Group 2", fixed: "Other fixed-charge metals", var: "Metals with more than one charge", poly: "Polyatomic cations" };
-const CAT_COLOR = { g1: "alkali", g2: "alkaline", fixed: "post", var: "transition", poly: "nonmetal" };
-const CATIONS = [
+// Ions: base formula, charge, group, names (first is preferred), other or older names, note, other ways to write the formula
+const ION_GROUPS = {
+  g1: { label: "Group 1 and hydrogen", kind: "cat", color: "alkali" },
+  g2: { label: "Group 2", kind: "cat", color: "alkaline" },
+  fixed: { label: "Other fixed-charge metals", kind: "cat", color: "post" },
+  var: { label: "Metals with more than one charge", kind: "cat", color: "transition" },
+  poly: { label: "Polyatomic cations", kind: "cat", color: "nonmetal" },
+  mono: { label: "One-atom anions (-ide)", kind: "an", color: "halogen" },
+  oxy: { label: "Oxyanion families (-ate, -ite, per-, hypo-)", kind: "an", color: "lanthanide" },
+  hyd: { label: "Anions containing hydrogen", kind: "an", color: "metalloid" },
+  other: { label: "Other polyatomic anions", kind: "an", color: "actinide" }
+};
+const IONS = [
   ["H", 1, "g1", ["hydrogen"]], ["Li", 1, "g1", ["lithium"]], ["Na", 1, "g1", ["sodium"]],
   ["K", 1, "g1", ["potassium"]], ["Rb", 1, "g1", ["rubidium"]], ["Cs", 1, "g1", ["cesium", "caesium"]],
   ["Be", 2, "g2", ["beryllium"]], ["Mg", 2, "g2", ["magnesium"]], ["Ca", 2, "g2", ["calcium"]],
@@ -813,21 +820,55 @@ const CATIONS = [
   ["Hg2", 2, "var", ["mercury(I)"], ["mercurous"], "Mercury(I) is always a pair of mercury atoms, so it is written Hg₂²⁺."],
   ["Hg", 2, "var", ["mercury(II)"], ["mercuric"]],
   ["Au", 1, "var", ["gold(I)"], ["aurous"]], ["Au", 3, "var", ["gold(III)"], ["auric"]],
-  ["NH4", 1, "poly", ["ammonium"]], ["H3O", 1, "poly", ["hydronium"]]
-].map(([base, charge, grp, names, old = [], note = ""]) => ({ base, charge, grp, names, old, note }));
+  ["NH4", 1, "poly", ["ammonium"]], ["H3O", 1, "poly", ["hydronium"]],
 
-const SUPS = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺" };
+  ["H", -1, "mono", ["hydride"]], ["F", -1, "mono", ["fluoride"]], ["Cl", -1, "mono", ["chloride"]],
+  ["Br", -1, "mono", ["bromide"]], ["I", -1, "mono", ["iodide"]],
+  ["O", -2, "mono", ["oxide"]], ["S", -2, "mono", ["sulfide", "sulphide"]], ["Se", -2, "mono", ["selenide"]],
+  ["N", -3, "mono", ["nitride"]], ["P", -3, "mono", ["phosphide"]],
+
+  ["NO3", -1, "oxy", ["nitrate"]], ["NO2", -1, "oxy", ["nitrite"]],
+  ["SO4", -2, "oxy", ["sulfate", "sulphate"]], ["SO3", -2, "oxy", ["sulfite", "sulphite"]],
+  ["PO4", -3, "oxy", ["phosphate"]], ["PO3", -3, "oxy", ["phosphite"]],
+  ["CO3", -2, "oxy", ["carbonate"]],
+  ["ClO4", -1, "oxy", ["perchlorate"]], ["ClO3", -1, "oxy", ["chlorate"]], ["ClO2", -1, "oxy", ["chlorite"]], ["ClO", -1, "oxy", ["hypochlorite"]],
+  ["BrO3", -1, "oxy", ["bromate"]], ["IO3", -1, "oxy", ["iodate"]], ["IO4", -1, "oxy", ["periodate"]],
+  ["AsO4", -3, "oxy", ["arsenate"]],
+
+  ["HCO3", -1, "hyd", ["hydrogen carbonate"], ["bicarbonate"]],
+  ["HSO4", -1, "hyd", ["hydrogen sulfate", "hydrogen sulphate"], ["bisulfate"]],
+  ["HSO3", -1, "hyd", ["hydrogen sulfite", "hydrogen sulphite"], ["bisulfite"]],
+  ["HPO4", -2, "hyd", ["hydrogen phosphate"]],
+  ["H2PO4", -1, "hyd", ["dihydrogen phosphate"]],
+  ["HS", -1, "hyd", ["hydrogen sulfide", "hydrogen sulphide"], ["bisulfide"]],
+
+  ["OH", -1, "other", ["hydroxide"]], ["CN", -1, "other", ["cyanide"]], ["SCN", -1, "other", ["thiocyanate"]],
+  ["C2H3O2", -1, "other", ["acetate"], ["ethanoate"], "It is also written CH₃COO⁻.", ["CH3COO", "CH3CO2"]],
+  ["C2O4", -2, "other", ["oxalate"]], ["O2", -2, "other", ["peroxide"], [], "Two oxygen atoms share the 2− charge. Don't confuse it with oxide, O²⁻."],
+  ["MnO4", -1, "other", ["permanganate"]], ["CrO4", -2, "other", ["chromate"]], ["Cr2O7", -2, "other", ["dichromate"]],
+  ["S2O3", -2, "other", ["thiosulfate", "thiosulphate"]]
+].map(([base, charge, grp, names, old = [], note = "", alt = []]) => ({ base, charge, grp, names, old, note, alt }));
+
+const SUPS = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺", "-": "⁻" };
 const SUBS = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
-const UNI = {}; Object.entries(SUPS).forEach(([k, v]) => UNI[v] = k); Object.entries(SUBS).forEach(([k, v]) => UNI[v] = k);
+const UNI = { "−": "-", "–": "-", "—": "-" };
+Object.entries(SUPS).forEach(([k, v]) => UNI[v] = k); Object.entries(SUBS).forEach(([k, v]) => UNI[v] = k);
 const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4 };
-const chg = c => c === 1 ? "+" : c + "+";
-const fHTML = i => i.base.replace(/(\d+)/g, "<sub>$1</sub>") + `<sup>${chg(i.charge)}</sup>`;
+const chg = c => { const n = Math.abs(c), s = c > 0 ? "+" : "-"; return (n === 1 ? "" : n) + s; };
+const fHTML = i => i.base.replace(/(\d+)/g, "<sub>$1</sub>") + `<sup>${chg(i.charge).replace("-", "−")}</sup>`;
 const fText = i => i.base.replace(/\d/g, d => SUBS[d]) + [...chg(i.charge)].map(ch => SUPS[ch]).join("");
 const normF = s => [...s].map(ch => UNI[ch] ?? ch).join("").replace(/[\s^{}()]/g, "");
 const normN = s => s.toLowerCase().replace(/\bions?\b/g, "").replace(/[\s()+\-.]/g, "");
-const fKeys = (i, lower = true) => { const b = lower ? i.base.toLowerCase() : i.base, c = i.charge; return c === 1 ? [b + "+", b + "1+", b + "+1"] : [b + c + "+", b + "+" + c]; };
+const fKeys = (i, lower = true) => {
+  const n = Math.abs(i.charge), s = i.charge > 0 ? "+" : "-";
+  return [i.base, ...i.alt].flatMap(b => {
+    if (lower) b = b.toLowerCase();
+    return n === 1 ? [b + s, b + "1" + s, b + s + "1"] : [b + n + s, b + s + n];
+  });
+};
 const elemWord = i => normN(i.names[0].split("(")[0]);
-CATIONS.forEach(i => {
+const kindWord = i => ION_GROUPS[i.grp].kind === "cat" ? "cation" : "anion";
+IONS.forEach(i => {
   i.keys = new Set();
   [...i.names, ...i.old].forEach(n => {
     i.keys.add(normN(n));
@@ -839,13 +880,23 @@ const cq = id => document.getElementById(id);
 const ionList = cq("ion-list");
 let cqQ = [], cqPos = 0, cqRight = 0, cqMissed = [], cqAwait = false;
 const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
-const cqPool = () => { const s = cq("cq-set").value; return CATIONS.filter(i => s === "all" || i.grp === s); };
+const setGroups = s => Object.keys(ION_GROUPS).filter(g => s === "all" || g === s || ION_GROUPS[g].kind === s);
+const cqPool = () => { const gs = setGroups(cq("cq-set").value); return IONS.filter(i => gs.includes(i.grp)); };
+
+(function fillIonSets() {
+  const count = gs => IONS.filter(i => gs.includes(i.grp)).length;
+  const opt = (v, label) => `<option value="${v}">${label} (${count(setGroups(v))})</option>`;
+  const grp = kind => Object.entries(ION_GROUPS).filter(([, g]) => g.kind === kind).map(([k, g]) => opt(k, g.label)).join("");
+  cq("cq-set").innerHTML = opt("all", "All ions") + opt("cat", "All cations") + opt("an", "All anions") +
+    `<optgroup label="Cations">${grp("cat")}</optgroup><optgroup label="Anions">${grp("an")}</optgroup>`;
+})();
 
 function renderIons() {
-  const s = cq("cq-set").value;
-  const groups = s === "all" ? Object.keys(CAT_GROUPS) : [s];
-  ionList.innerHTML = groups.map(g => `<h3>${CAT_GROUPS[g]}</h3><div class="ions">${CATIONS.filter(i => i.grp === g).map(i =>
-    `<button type="button" class="ion" style="--cat:var(--c-${CAT_COLOR[g]})"><span class="f">${fHTML(i)}</span><span class="nm">${i.names[0]}</span><span class="old">${i.old[0] || ""}</span></button>`).join("")}</div>`).join("");
+  const gs = setGroups(cq("cq-set").value);
+  const kinds = new Set(gs.map(g => ION_GROUPS[g].kind));
+  document.querySelectorAll(".rule[data-kind]").forEach(r => r.hidden = !kinds.has(r.dataset.kind));
+  ionList.innerHTML = gs.map(g => `<h3>${ION_GROUPS[g].label}</h3><div class="ions">${IONS.filter(i => i.grp === g).map(i =>
+    `<button type="button" class="ion" style="--cat:var(--c-${ION_GROUPS[g].color})"><span class="f">${fHTML(i)}</span><span class="nm">${i.names[0]}</span><span class="old">${i.old[0] || ""}</span></button>`).join("")}</div>`).join("");
 }
 ionList.addEventListener("click", ev => {
   const t = ev.target.closest(".ion");
@@ -866,11 +917,11 @@ function cqShow() {
   const q = cqQ[cqPos], n2f = q.dir === "n2f", p = cq("cq-prompt");
   p.innerHTML = n2f ? q.name : fHTML(q.i);
   p.classList.toggle("name", n2f);
-  p.style.setProperty("--cat", `var(--c-${CAT_COLOR[q.i.grp]})`);
-  cq("cq-ask").textContent = n2f ? "Type the formula with its charge, like Fe3+ or NH4+." : "Type the name, like iron(III) or sodium.";
+  p.style.setProperty("--cat", `var(--c-${ION_GROUPS[q.i.grp].color})`);
+  cq("cq-ask").textContent = n2f ? "Type the formula with its charge, like Fe3+ or SO4 2-." : "Type the name, like iron(III) or sulfate.";
   const inp = cq("cq-input");
   inp.value = ""; inp.disabled = false;
-  inp.placeholder = n2f ? "Formula and charge" : "Cation name";
+  inp.placeholder = n2f ? "Formula and charge" : "Ion name";
   inp.setAttribute("aria-label", n2f ? `Formula and charge for ${q.name}` : `Name of ${fText(q.i)}`);
   cq("cq-progress").textContent = `Ion ${cqPos + 1} of ${cqQ.length}`;
   cq("cq-score").textContent = `${cqRight} correct`;
@@ -878,7 +929,7 @@ function cqShow() {
   cq("cq-submit").textContent = "Check"; cq("cq-reveal").hidden = false;
 }
 function cqAnswer(i) {
-  return `${fHTML(i)} is ${i.names[0]}${i.old.length ? ` (older name: ${i.old[0]})` : ""}.${i.note ? " " + i.note : ""}`;
+  return `${fHTML(i)} is ${i.names[0]}${i.old.length ? ` (also called ${i.old[0]})` : ""}.${i.note ? " " + i.note : ""}`;
 }
 function cqLock() {
   cqAwait = true; cq("cq-input").disabled = true; cq("cq-reveal").hidden = true;
@@ -895,16 +946,20 @@ cq("cq-form").addEventListener("submit", ev => {
   let ok, msg;
   if (q.dir === "n2f") {
     const g = normF(raw), gl = g.toLowerCase(), b = i.base.toLowerCase();
+    const other = IONS.find(o => o !== i && fKeys(o).includes(gl));
     ok = fKeys(i).includes(gl);
     if (ok) msg = fKeys(i, false).includes(g) ? `Correct. ${cqAnswer(i)}` : `Correct. Watch the capitals: write it as ${fHTML(i)}.`;
     else if (gl === b) msg = `Include the charge. ${cqAnswer(i)}`;
-    else if (gl.startsWith(b) && /^[\d+]+$/.test(gl.slice(b.length))) msg = `Right symbol, wrong charge. ${cqAnswer(i)}`;
+    else if (other) msg = `That's ${fHTML(other)}, ${other.names[0]}. ${cqAnswer(i)}`;
+    else if (gl.startsWith(b) && /^[\d+\-]+$/.test(gl.slice(b.length))) msg = `Right formula, wrong charge. ${cqAnswer(i)}`;
     else msg = `Not quite. ${cqAnswer(i)}`;
   } else {
     const g = normN(raw), w = elemWord(i);
+    const other = IONS.find(o => o !== i && o.keys.has(g));
     ok = i.keys.has(g);
     if (ok) msg = `Correct. ${cqAnswer(i)}`;
     else if (i.grp === "var" && g === w) msg = `${w[0].toUpperCase() + w.slice(1)} forms more than one cation, so the name needs the charge as a Roman numeral. ${cqAnswer(i)}`;
+    else if (other) msg = `That's the name of ${fHTML(other)}. ${cqAnswer(i)}`;
     else if (i.grp === "var" && g.startsWith(w)) msg = `Right metal, wrong charge. ${cqAnswer(i)}`;
     else msg = `Not quite. ${cqAnswer(i)}`;
   }
