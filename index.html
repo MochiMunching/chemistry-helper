@@ -94,14 +94,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .table.by-block .el { background: var(--blk); }
 .guidebar { max-width: 1180px; margin: 0 auto 12px; display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
 .guidebar p { margin: 0; color: var(--muted); font-size: 0.84rem; min-width: 0; flex: 1 1 280px; }
-.switch { display: inline-flex; align-items: center; gap: 10px; font: 600 0.9rem var(--display); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px 5px 5px; cursor: pointer; }
-.switch .track { width: 38px; height: 22px; border-radius: 99px; background: var(--line); position: relative; flex: none; transition: background .15s; }
-.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .3); transition: transform .15s; }
-.switch[aria-checked="true"] .track { background: var(--fg); }
-.switch[aria-checked="true"] .track::after { transform: translateX(16px); background: var(--bg); }
-.switch:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .switch .track, .switch .track::after { transition: none; } }
-.table.guide { padding: 20px 0 0 26px; }
+@media (prefers-reduced-motion: reduce) { .table.overlay { padding: 20px 0 0 26px; }
 .table.guide .el { background: var(--blk); }
 .el .gs { display: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; }
 .el .gs sup { font-size: 0.75em; line-height: 0; }
@@ -109,8 +102,13 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .table.guide .el .gs { display: block; }
 .glabel { position: absolute; font-family: var(--mono); font-size: 0.66rem; color: var(--muted); text-align: center; line-height: 1; pointer-events: none; font-variant-numeric: tabular-nums; }
 .glabel.period { text-align: right; }
-.table:not(.guide) .glabel, .table:not(.guide) .gkey { display: none; }
-.table.guide .legend { display: none; }
+.table:not(.overlay) .glabel, .table:not(.guide) .gkey:not(.ckey), .table:not(.charges) .ckey { display: none; }
+.table.overlay .legend { display: none; }
+.table.charges .el { background: var(--chg); }
+.el .cs { display: none; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.table.charges .el .nm { display: none; }
+.table.charges .el .cs { display: block; }
+.glabel b { font-weight: 700; color: var(--fg); }
 .gkey { grid-column: 3 / 13; grid-row: 1 / 4; align-self: start; padding: 2px 12px 22px; display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; line-height: 1.4; }
 .gkey h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0; font-weight: 500; }
 .gkey .bk { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -226,7 +224,7 @@ html { scroll-behavior: smooth; }
 <header>
   <div>
     <h1>Periodic Table of the Elements</h1>
-    <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category, a number range or a block to highlight it.</p>
+    <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category, a number range or a block to highlight it, or switch the table view.</p>
     <nav class="jump" aria-label="Sections"><a href="#blocks-note">s, p, d, f blocks</a><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#ions">Cations and anions</a></nav>
   </div>
   <div class="theme" role="group" aria-label="Color theme">
@@ -236,8 +234,12 @@ html { scroll-behavior: smooth; }
   </div>
 </header>
 <div class="guidebar">
-  <button class="switch" type="button" role="switch" id="guide-toggle" aria-checked="false"><span class="track" aria-hidden="true"></span>Reading guide</button>
-  <p>Shows group and period numbers, colors the s, p, d and f blocks, and labels each element with the subshell it fills.</p>
+  <div class="theme" role="group" aria-label="Table view">
+    <button type="button" id="view-standard" data-view="standard" aria-pressed="true">Standard</button>
+    <button type="button" id="view-guide" data-view="guide" aria-pressed="false">Reading guide</button>
+    <button type="button" id="view-charges" data-view="charges" aria-pressed="false">Ion charges</button>
+  </div>
+  <p id="view-desc"></p>
 </div>
 <div class="ranges" id="ranges" role="group" aria-label="Highlight elements by atomic number"><span>Highlight by atomic number</span></div>
 <div class="ranges" id="blocks" role="group" aria-label="Highlight elements by block"><span>Highlight by block</span>
@@ -688,6 +690,15 @@ const g = document.createElement("div"); g.className = "gap-row"; g.style.gridRo
 });
 
 const BLOCK_COLOR = { s: "alkali", p: "nonmetal", d: "transition", f: "lanthanide" };
+// Most common ion charges (for transition metals, the usual ones taught; many can form others)
+const CHG = `H 1+,1-|He 0|Li 1+|Be 2+|B 3+|C 4+,4-|N 3-|O 2-|F 1-|Ne 0|Na 1+|Mg 2+|Al 3+|Si 4+,4-|P 3-|S 2-|Cl 1-|Ar 0|K 1+|Ca 2+|Sc 3+|Ti 3+,4+|V 3+,5+|Cr 2+,3+|Mn 2+,4+|Fe 2+,3+|Co 2+,3+|Ni 2+|Cu 1+,2+|Zn 2+|Ga 3+|Ge 4+|As 3-|Se 2-|Br 1-|Kr 0|Rb 1+|Sr 2+|Y 3+|Zr 4+|Nb 5+|Mo 6+|Tc 7+|Ru 3+|Rh 3+|Pd 2+|Ag 1+|Cd 2+|In 3+|Sn 2+,4+|Sb 3+,5+|Te 2-|I 1-|Xe 0|Cs 1+|Ba 2+|La 3+|Ce 3+,4+|Pr 3+|Nd 3+|Pm 3+|Sm 3+|Eu 2+,3+|Gd 3+|Tb 3+|Dy 3+|Ho 3+|Er 3+|Tm 3+|Yb 3+|Lu 3+|Hf 4+|Ta 5+|W 6+|Re 7+|Os 4+|Ir 4+|Pt 2+,4+|Au 1+,3+|Hg 1+,2+|Tl 1+,3+|Pb 2+,4+|Bi 3+|Po 2+,4+|At 1-|Rn 0|Fr 1+|Ra 2+|Ac 3+|Th 4+|Pa 5+|U 4+,6+|Np 5+|Pu 4+|Am 3+|Cm 3+|Bk 3+|Cf 3+|Es 3+|Fm 3+|Md 3+|No 2+|Lr 3+`
+  .split("|").reduce((m, t) => { const [k, v] = t.split(" "); m[k] = v.split(","); return m; }, {});
+const fmtChg = list => list.map(c => c.replace("-", "\u2212")).join(", ");
+const chgColor = list => {
+  if (!list || list[0] === "0") return "unknown";
+  const pos = list.some(c => c.endsWith("+")), neg = list.some(c => c.endsWith("-"));
+  return pos && neg ? "metalloid" : neg ? "halogen" : list.length > 1 ? "transition" : "alkali";
+};
 els.forEach(e => {
   const [row, col] = place(e.z);
   e.group = group(e.z, row, col); e.period = period(e.z, row);
@@ -700,8 +711,10 @@ els.forEach(e => {
   b.type = "button"; b.className = "el"; b.dataset.z = e.z; b.dataset.cat = e.cat;
   b.style.gridRow = row; b.style.gridColumn = col; b.style.setProperty("--cat", `var(--c-${e.cat})`);
   b.style.setProperty("--blk", `var(--c-${BLOCK_COLOR[e.block]})`);
+  e.charges = CHG[e.sym] || null;
+  b.style.setProperty("--chg", `var(--c-${chgColor(e.charges)})`);
   b.setAttribute("aria-label", `${e.name}, ${e.sym}, atomic number ${e.z}`);
-  b.innerHTML = `<span class="z">${e.z}</span><span class="sym">${e.sym}</span><span class="nm">${e.name}</span><span class="gs">${e.sub}<sup>${e.count}</sup></span>`;
+  b.innerHTML = `<span class="z">${e.z}</span><span class="sym">${e.sym}</span><span class="nm">${e.name}</span><span class="gs">${e.sub}<sup>${e.count}</sup></span><span class="cs">${e.charges ? (e.charges[0] === "0" ? "none" : fmtChg(e.charges)) : "unknown"}</span>`;
   e.node = b; table.appendChild(b);
 });
 
@@ -713,6 +726,7 @@ function fill(e) {
     <dt>Atomic mass</dt><dd>${e.mass} u</dd>
     <dt>Group · Period</dt><dd>${e.group} · ${e.period}</dd>
     <dt>Block</dt><dd>${e.block} block (fills ${e.sub})</dd>
+    <dt>Common ion charges</dt><dd>${e.charges ? (e.charges[0] === "0" ? "None (noble gas)" : fmtChg(e.charges)) : "Unknown"}</dd>
     <dt>Electron config.</dt><dd>${e.config.replace(/([spdf])(\d+)/g, "$1<sup>$2</sup>")}</dd>
     <dt>Electronegativity</dt><dd>${e.en || "n/a"}</dd>
     <dt>State at 20 °C</dt><dd>${e.phase}</dd>
@@ -756,11 +770,16 @@ table.addEventListener("focusout", () => hide());
 document.addEventListener("pointerdown", ev => { if (ev.pointerType !== "mouse" && !ev.target.closest(".el")) hide(); });
 addEventListener("scroll", () => { if (!tip.hidden && active) { const r = active.getBoundingClientRect(); position(r.right, r.top); } }, true);
 
-// Reading guide: group/period numbers, block colors, and the subshell each element fills
-const guideBtn = document.getElementById("guide-toggle");
-let guideOn = false;
+// Table views: standard, reading guide (blocks and subshells) and ion charges
+const VIEW_DESC = {
+  standard: "Switch views to see how the table is organized.",
+  guide: "Group and period numbers, the s, p, d and f blocks, and the subshell each element fills.",
+  charges: "The most common ion charge for each element, and the usual charge for each group."
+};
+const GROUP_CHG = { 1: "1+", 2: "2+", 13: "3+", 14: "\u00b14", 15: "3\u2212", 16: "2\u2212", 17: "1\u2212", 18: "0" };
+let view = "standard";
 const colLabels = [], rowLabels = [];
-for (let c = 1; c <= 18; c++) { const d = document.createElement("div"); d.className = "glabel"; d.textContent = c; table.appendChild(d); colLabels.push(d); }
+for (let c = 1; c <= 18; c++) { const d = document.createElement("div"); d.className = "glabel"; table.appendChild(d); colLabels.push(d); }
 for (let r = 1; r <= 7; r++) { const d = document.createElement("div"); d.className = "glabel period"; d.textContent = r; table.appendChild(d); rowLabels.push(d); }
 const gkey = document.createElement("div");
 gkey.className = "gkey";
@@ -769,10 +788,18 @@ gkey.innerHTML = `<h2>Reading guide</h2>
   <p>Numbers across the top are groups, and down the side are periods (rows). Each tile shows the subshell its last electron goes into. Read left to right, row by row, to build a configuration: chlorine is 3p<sup>5</sup>, so Cl is [Ne] 3s<sup>2</sup> 3p<sup>5</sup>.</p>
   <p>A few elements, such as Cr and Cu, break the pattern. See the notes below the table.</p>`;
 table.appendChild(gkey);
+const ckey = document.createElement("div");
+ckey.className = "gkey ckey";
+ckey.innerHTML = `<h2>Ion charges</h2>
+  <div class="bk"><span style="--blk:var(--c-alkali)"><i></i>One positive charge</span><span style="--blk:var(--c-transition)"><i></i>More than one positive charge</span><span style="--blk:var(--c-halogen)"><i></i>Negative charge</span><span style="--blk:var(--c-metalloid)"><i></i>Positive or negative</span><span style="--blk:var(--c-unknown)"><i></i>No common ion</span></div>
+  <p>Metals on the left lose electrons and become positive cations. Nonmetals on the right gain electrons and become negative anions. The bold number above each main-group column is its usual charge: Groups 1, 2 and 13 are 1+, 2+ and 3+; Groups 15, 16 and 17 are 3\u2212, 2\u2212 and 1\u2212; noble gases form no ions.</p>
+  <p>Transition metals often have more than one charge, so their names need a Roman numeral, like iron(III). Tiles show the most common charges.</p>`;
+table.appendChild(ckey);
 function layoutGuide() {
-  if (!guideOn) return;
+  if (view === "standard") return;
   colLabels.forEach((lab, k) => {
-    const top = els.filter(e => e.col === k + 1 && e.row <= 7).sort((a, b) => a.row - b.row)[0].node;
+    const c = k + 1, top = els.filter(e => e.col === c && e.row <= 7).sort((a, b) => a.row - b.row)[0].node;
+    lab.innerHTML = view === "charges" && GROUP_CHG[c] ? `${c} \u00b7 <b>${GROUP_CHG[c]}</b>` : String(c);
     lab.style.left = top.offsetLeft + "px"; lab.style.width = top.offsetWidth + "px"; lab.style.top = (top.offsetTop - 14) + "px";
   });
   rowLabels.forEach((lab, k) => {
@@ -782,15 +809,21 @@ function layoutGuide() {
 }
 const guideRO = new ResizeObserver(layoutGuide);
 guideRO.observe(table);
-function setGuide(on) {
-  guideOn = on;
-  table.classList.toggle("guide", on);
-  guideBtn.setAttribute("aria-checked", String(on));
+const viewBtns = document.querySelectorAll("[data-view]");
+function setView(v) {
+  view = VIEW_DESC[v] ? v : "standard";
+  table.classList.toggle("overlay", view !== "standard");
+  table.classList.toggle("guide", view === "guide");
+  table.classList.toggle("charges", view === "charges");
+  viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+  document.getElementById("view-desc").textContent = VIEW_DESC[view];
   layoutGuide();
-  try { localStorage.setItem("readingGuide", on ? "1" : "0"); } catch (e) {}
+  try { localStorage.setItem("tableView", view); } catch (e) {}
 }
-guideBtn.addEventListener("click", () => setGuide(!guideOn));
-try { if (localStorage.getItem("readingGuide") === "1") setGuide(true); } catch (e) {}
+viewBtns.forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+let savedView = "standard";
+try { savedView = localStorage.getItem("tableView") || (localStorage.getItem("readingGuide") === "1" ? "guide" : "standard"); } catch (e) {}
+setView(savedView);
 
 let cur = null, range = null, blk = null;
 function apply() {
