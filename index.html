@@ -139,6 +139,40 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .q-missed { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .q-missed span { font-family: var(--mono); font-size: 0.78rem; background: var(--bad-bg); color: var(--bad); border-radius: 4px; padding: 3px 7px; }
 .q-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.jump a { font: 500 0.8rem var(--display); color: var(--fg); text-decoration: none; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 11px; }
+.jump a:hover { border-color: var(--fg); }
+.jump a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.cat-sec { max-width: 1180px; margin: 32px auto 0; border-top: 1px solid var(--line); padding-top: 22px; }
+.cat-sec h2 { font-size: 1.35rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
+.cat-sec > p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; max-width: 65ch; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 18px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 0.84rem; line-height: 1.45; }
+.rule b { display: flex; align-items: center; gap: 7px; font-size: 0.9rem; margin-bottom: 3px; }
+.rule b i { width: 10px; height: 10px; border-radius: 2px; background: var(--cat); flex: none; }
+.cat-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .cat-grid { grid-template-columns: minmax(0, 1fr); } .cat-grid .cq { order: -1; } }
+@media (max-width: 480px) { .cq .q-form { flex-wrap: wrap; } .cq .q-form input { flex: 1 1 100%; } .cq .q-form button { flex: 1; } }
+.ion-list h3 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 500; margin: 14px 0 6px; }
+.ion-list h3:first-child { margin-top: 0; }
+.ions { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 6px; }
+.ion { background: var(--cat); border: 1px solid transparent; border-radius: 4px; padding: 7px 9px; text-align: left; font: inherit; color: inherit; cursor: default; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ion .f { font-weight: 700; font-size: 1.3rem; line-height: 1.15; }
+.ion .nm { font-size: 0.8rem; }
+.ion .old { font-size: 0.72rem; font-style: italic; min-height: 1.1em; opacity: .75; }
+.ion sup, .ion sub, .cq-prompt sup, .cq-prompt sub, .q-fb sup, .q-fb sub, .q-missed sup, .q-missed sub, .rule sup, .rule sub { font-size: 0.62em; line-height: 0; }
+.hide-ans .ion { cursor: pointer; }
+.hide-ans .ion:hover { border-color: var(--fg); }
+.hide-ans .ion:not(.show) .nm, .hide-ans .ion:not(.show) .old { visibility: hidden; }
+.ion:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; }
+.cq { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 821px) { .cq { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); } }
+.cq h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+.cq-prompt { text-align: center; padding: 20px 10px; border-radius: 6px; background: var(--cat); font-size: 2.8rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.cq-prompt.name { font-size: 1.7rem; font-weight: 700; }
+.cq-ask { margin: 0; font-size: 0.84rem; color: var(--muted); text-align: center; }
 .note { max-width: 1180px; margin: 14px auto 0; color: var(--muted); font-size: 0.78rem; }
 @media (prefers-reduced-motion: reduce) { .el { transition: none; } }
 </style>
@@ -149,6 +183,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
   <div>
     <h1>Periodic Table of the Elements</h1>
     <p>Hover over any element for its name and details. On a touchscreen, tap it. Click a category or a number range to highlight it.</p>
+    <nav class="jump" aria-label="Sections"><a href="#flashcards">Flashcards</a><a href="#quiz">Element quiz</a><a href="#cations">Cations</a></nav>
   </div>
   <div class="theme" role="group" aria-label="Color theme">
     <button type="button" id="theme-system" data-theme-choice="system" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>System</button>
@@ -159,7 +194,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 <div class="ranges" id="ranges" role="group" aria-label="Highlight elements by atomic number"><span>Highlight by atomic number</span></div>
 <div class="scroller"><div class="table" id="table"></div></div>
 <p class="note">Atomic masses in u (standard atomic weight; mass number of the most stable isotope for radioactive elements). Electronegativity on the Pauling scale. Properties of elements 104–118 are largely predicted.</p>
-<section class="flash" aria-labelledby="fc-title">
+<section class="flash" id="flashcards" aria-labelledby="fc-title">
   <h2 id="fc-title">Flashcards</h2>
   <p>Pick a direction: see the symbol and recall the name, or see the name and recall the symbol. The back of each card shows a picture of something the element is known for, to help it stick. Click the card (or press Space) to flip it. Use the arrow keys to move between cards.</p>
   <div class="fc-controls">
@@ -183,7 +218,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
     </div>
   </div>
 </section>
-<section class="quiz" aria-labelledby="q-title">
+<section class="quiz" id="quiz" aria-labelledby="q-title">
   <h2 id="q-title">Quiz</h2>
   <p>Type the answer for each card. The quiz uses the same deck and direction you picked for the flashcards above: with Symbol → Name you type the element name, and with Name → Symbol you type the symbol. When you finish, you can practice just the ones you missed.</p>
   <div class="q-box">
@@ -206,6 +241,63 @@ header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
       <div class="q-actions">
         <button class="rbtn" type="button" id="q-retry">Practice the ones I missed</button>
         <button class="rbtn" type="button" id="q-restart">Restart full deck</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cat-sec" id="cations" aria-labelledby="cat-title">
+  <h2 id="cat-title">Cations</h2>
+  <p>Cations are positive ions. Learn the common ones by name, symbol and charge: study the list, then quiz yourself. Turn on "Hide names" to test yourself on the list, and tap a tile to check it.</p>
+  <div class="rules">
+    <div class="rule" style="--cat:var(--c-alkali)"><b><i></i>Group 1 is always 1+</b>Hydrogen and the alkali metals lose one electron: H<sup>+</sup>, Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>.</div>
+    <div class="rule" style="--cat:var(--c-alkaline)"><b><i></i>Group 2 is always 2+</b>The alkaline earth metals lose two electrons: Mg<sup>2+</sup>, Ca<sup>2+</sup>, Ba<sup>2+</sup>.</div>
+    <div class="rule" style="--cat:var(--c-post)"><b><i></i>Memorize these four</b>Al<sup>3+</sup>, Zn<sup>2+</sup>, Ag<sup>+</sup> and Cd<sup>2+</sup> form only one cation, so their names never need a Roman numeral.</div>
+    <div class="rule" style="--cat:var(--c-transition)"><b><i></i>More than one charge</b>Write the charge as a Roman numeral: Fe<sup>2+</sup> is iron(II), Fe<sup>3+</sup> is iron(III). Older names use -ous for the lower charge and -ic for the higher: ferrous, ferric.</div>
+    <div class="rule" style="--cat:var(--c-nonmetal)"><b><i></i>Polyatomic cations</b>Ammonium (NH<sub>4</sub><sup>+</sup>) and hydronium (H<sub>3</sub>O<sup>+</sup>) are groups of atoms that share one charge.</div>
+  </div>
+  <div class="fc-controls">
+    <label for="cq-set">Ions<select id="cq-set">
+      <option value="all">All common cations (35)</option>
+      <option value="g1">Group 1 and hydrogen (6)</option>
+      <option value="g2">Group 2 (5)</option>
+      <option value="fixed">Other fixed-charge metals (4)</option>
+      <option value="var">Metals with more than one charge (18)</option>
+      <option value="poly">Polyatomic cations (2)</option>
+    </select></label>
+    <label for="cq-mode">Quiz type<select id="cq-mode">
+      <option value="n2f">Name → Formula and charge</option>
+      <option value="f2n">Formula → Name</option>
+      <option value="mix">Mixed</option>
+    </select></label>
+    <label class="fc-check" for="cq-old"><input type="checkbox" id="cq-old">Include older names (ferrous, cupric…)</label>
+    <label class="fc-check" for="cq-hide"><input type="checkbox" id="cq-hide">Hide names in the list</label>
+  </div>
+  <div class="cat-grid">
+    <div class="ion-list" id="ion-list"></div>
+    <div class="cq" aria-labelledby="cq-title">
+      <h3 id="cq-title">Cation quiz</h3>
+      <div id="cq-play">
+        <div class="q-box">
+          <div class="q-top"><span id="cq-progress"></span><span id="cq-score"></span></div>
+          <div class="cq-prompt" id="cq-prompt"></div>
+          <p class="cq-ask" id="cq-ask"></p>
+          <form class="q-form" id="cq-form" autocomplete="off">
+            <input id="cq-input" type="text" spellcheck="false" autocapitalize="off">
+            <button class="rbtn" type="submit" id="cq-submit">Check</button>
+            <button class="rbtn" type="button" id="cq-reveal">Show answer</button>
+          </form>
+          <div class="q-fb" id="cq-fb" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="q-sum" id="cq-sum" hidden>
+        <div>Round complete</div>
+        <div class="big" id="cq-final"></div>
+        <div id="cq-missed-label"></div>
+        <div class="q-missed" id="cq-missed"></div>
+        <div class="q-actions">
+          <button class="rbtn" type="button" id="cq-retry">Practice the ones I missed</button>
+          <button class="rbtn" type="button" id="cq-restart">Start a new round</button>
+        </div>
       </div>
     </div>
   </div>
@@ -700,6 +792,151 @@ function qFinish() {
 qEl("q-retry").addEventListener("click", () => { quizStart(qMissed.slice().sort(() => Math.random() - 0.5)); qEl("q-input").focus(); });
 qEl("q-restart").addEventListener("click", () => { quizStart(deck); qEl("q-input").focus(); });
 fillSets();
+
+// Cations: base formula, charge, group, names (first is preferred), older -ous/-ic names, note
+const CAT_GROUPS = { g1: "Group 1 and hydrogen", g2: "Group 2", fixed: "Other fixed-charge metals", var: "Metals with more than one charge", poly: "Polyatomic cations" };
+const CAT_COLOR = { g1: "alkali", g2: "alkaline", fixed: "post", var: "transition", poly: "nonmetal" };
+const CATIONS = [
+  ["H", 1, "g1", ["hydrogen"]], ["Li", 1, "g1", ["lithium"]], ["Na", 1, "g1", ["sodium"]],
+  ["K", 1, "g1", ["potassium"]], ["Rb", 1, "g1", ["rubidium"]], ["Cs", 1, "g1", ["cesium", "caesium"]],
+  ["Be", 2, "g2", ["beryllium"]], ["Mg", 2, "g2", ["magnesium"]], ["Ca", 2, "g2", ["calcium"]],
+  ["Sr", 2, "g2", ["strontium"]], ["Ba", 2, "g2", ["barium"]],
+  ["Al", 3, "fixed", ["aluminum", "aluminium"]], ["Zn", 2, "fixed", ["zinc"]], ["Ag", 1, "fixed", ["silver"]], ["Cd", 2, "fixed", ["cadmium"]],
+  ["Cr", 2, "var", ["chromium(II)"], ["chromous"]], ["Cr", 3, "var", ["chromium(III)"], ["chromic"]],
+  ["Mn", 2, "var", ["manganese(II)"], ["manganous"]],
+  ["Fe", 2, "var", ["iron(II)"], ["ferrous"]], ["Fe", 3, "var", ["iron(III)"], ["ferric"]],
+  ["Co", 2, "var", ["cobalt(II)"], ["cobaltous"]], ["Co", 3, "var", ["cobalt(III)"], ["cobaltic"]],
+  ["Ni", 2, "var", ["nickel(II)"], ["nickelous"]],
+  ["Cu", 1, "var", ["copper(I)"], ["cuprous"]], ["Cu", 2, "var", ["copper(II)"], ["cupric"]],
+  ["Sn", 2, "var", ["tin(II)"], ["stannous"]], ["Sn", 4, "var", ["tin(IV)"], ["stannic"]],
+  ["Pb", 2, "var", ["lead(II)"], ["plumbous"]], ["Pb", 4, "var", ["lead(IV)"], ["plumbic"]],
+  ["Hg2", 2, "var", ["mercury(I)"], ["mercurous"], "Mercury(I) is always a pair of mercury atoms, so it is written Hg₂²⁺."],
+  ["Hg", 2, "var", ["mercury(II)"], ["mercuric"]],
+  ["Au", 1, "var", ["gold(I)"], ["aurous"]], ["Au", 3, "var", ["gold(III)"], ["auric"]],
+  ["NH4", 1, "poly", ["ammonium"]], ["H3O", 1, "poly", ["hydronium"]]
+].map(([base, charge, grp, names, old = [], note = ""]) => ({ base, charge, grp, names, old, note }));
+
+const SUPS = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "+": "⁺" };
+const SUBS = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+const UNI = {}; Object.entries(SUPS).forEach(([k, v]) => UNI[v] = k); Object.entries(SUBS).forEach(([k, v]) => UNI[v] = k);
+const ROMAN = { i: 1, ii: 2, iii: 3, iv: 4 };
+const chg = c => c === 1 ? "+" : c + "+";
+const fHTML = i => i.base.replace(/(\d+)/g, "<sub>$1</sub>") + `<sup>${chg(i.charge)}</sup>`;
+const fText = i => i.base.replace(/\d/g, d => SUBS[d]) + [...chg(i.charge)].map(ch => SUPS[ch]).join("");
+const normF = s => [...s].map(ch => UNI[ch] ?? ch).join("").replace(/[\s^{}()]/g, "");
+const normN = s => s.toLowerCase().replace(/\bions?\b/g, "").replace(/[\s()+\-.]/g, "");
+const fKeys = (i, lower = true) => { const b = lower ? i.base.toLowerCase() : i.base, c = i.charge; return c === 1 ? [b + "+", b + "1+", b + "+1"] : [b + c + "+", b + "+" + c]; };
+const elemWord = i => normN(i.names[0].split("(")[0]);
+CATIONS.forEach(i => {
+  i.keys = new Set();
+  [...i.names, ...i.old].forEach(n => {
+    i.keys.add(normN(n));
+    i.keys.add(normN(n.replace(/\((i{1,3}|iv)\)/i, (m, r) => ROMAN[r.toLowerCase()])));
+  });
+});
+
+const cq = id => document.getElementById(id);
+const ionList = cq("ion-list");
+let cqQ = [], cqPos = 0, cqRight = 0, cqMissed = [], cqAwait = false;
+const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const cqPool = () => { const s = cq("cq-set").value; return CATIONS.filter(i => s === "all" || i.grp === s); };
+
+function renderIons() {
+  const s = cq("cq-set").value;
+  const groups = s === "all" ? Object.keys(CAT_GROUPS) : [s];
+  ionList.innerHTML = groups.map(g => `<h3>${CAT_GROUPS[g]}</h3><div class="ions">${CATIONS.filter(i => i.grp === g).map(i =>
+    `<button type="button" class="ion" style="--cat:var(--c-${CAT_COLOR[g]})"><span class="f">${fHTML(i)}</span><span class="nm">${i.names[0]}</span><span class="old">${i.old[0] || ""}</span></button>`).join("")}</div>`).join("");
+}
+ionList.addEventListener("click", ev => {
+  const t = ev.target.closest(".ion");
+  if (t && ionList.classList.contains("hide-ans")) t.classList.toggle("show");
+});
+
+function cqStart(ions) {
+  const mode = cq("cq-mode").value, useOld = cq("cq-old").checked;
+  cqQ = shuffle(ions).map(i => ({
+    i, dir: mode === "mix" ? (Math.random() < 0.5 ? "n2f" : "f2n") : mode,
+    name: useOld && i.old.length && Math.random() < 0.5 ? i.old[0] : i.names[0]
+  }));
+  cqPos = 0; cqRight = 0; cqMissed = []; cqAwait = false;
+  cq("cq-play").hidden = false; cq("cq-sum").hidden = true;
+  cqShow();
+}
+function cqShow() {
+  const q = cqQ[cqPos], n2f = q.dir === "n2f", p = cq("cq-prompt");
+  p.innerHTML = n2f ? q.name : fHTML(q.i);
+  p.classList.toggle("name", n2f);
+  p.style.setProperty("--cat", `var(--c-${CAT_COLOR[q.i.grp]})`);
+  cq("cq-ask").textContent = n2f ? "Type the formula with its charge, like Fe3+ or NH4+." : "Type the name, like iron(III) or sodium.";
+  const inp = cq("cq-input");
+  inp.value = ""; inp.disabled = false;
+  inp.placeholder = n2f ? "Formula and charge" : "Cation name";
+  inp.setAttribute("aria-label", n2f ? `Formula and charge for ${q.name}` : `Name of ${fText(q.i)}`);
+  cq("cq-progress").textContent = `Ion ${cqPos + 1} of ${cqQ.length}`;
+  cq("cq-score").textContent = `${cqRight} correct`;
+  cq("cq-fb").className = "q-fb"; cq("cq-fb").innerHTML = "";
+  cq("cq-submit").textContent = "Check"; cq("cq-reveal").hidden = false;
+}
+function cqAnswer(i) {
+  return `${fHTML(i)} is ${i.names[0]}${i.old.length ? ` (older name: ${i.old[0]})` : ""}.${i.note ? " " + i.note : ""}`;
+}
+function cqLock() {
+  cqAwait = true; cq("cq-input").disabled = true; cq("cq-reveal").hidden = true;
+  cq("cq-score").textContent = `${cqRight} correct`;
+  cq("cq-submit").textContent = cqPos + 1 >= cqQ.length ? "See results" : "Next →";
+  cq("cq-submit").focus();
+}
+cq("cq-form").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (cqAwait) { cqAwait = false; cqPos++; if (cqPos >= cqQ.length) cqFinish(); else { cqShow(); cq("cq-input").focus(); } return; }
+  const raw = cq("cq-input").value.trim();
+  if (!raw) return;
+  const q = cqQ[cqPos], i = q.i, fb = cq("cq-fb");
+  let ok, msg;
+  if (q.dir === "n2f") {
+    const g = normF(raw), gl = g.toLowerCase(), b = i.base.toLowerCase();
+    ok = fKeys(i).includes(gl);
+    if (ok) msg = fKeys(i, false).includes(g) ? `Correct. ${cqAnswer(i)}` : `Correct. Watch the capitals: write it as ${fHTML(i)}.`;
+    else if (gl === b) msg = `Include the charge. ${cqAnswer(i)}`;
+    else if (gl.startsWith(b) && /^[\d+]+$/.test(gl.slice(b.length))) msg = `Right symbol, wrong charge. ${cqAnswer(i)}`;
+    else msg = `Not quite. ${cqAnswer(i)}`;
+  } else {
+    const g = normN(raw), w = elemWord(i);
+    ok = i.keys.has(g);
+    if (ok) msg = `Correct. ${cqAnswer(i)}`;
+    else if (i.grp === "var" && g === w) msg = `${w[0].toUpperCase() + w.slice(1)} forms more than one cation, so the name needs the charge as a Roman numeral. ${cqAnswer(i)}`;
+    else if (i.grp === "var" && g.startsWith(w)) msg = `Right metal, wrong charge. ${cqAnswer(i)}`;
+    else msg = `Not quite. ${cqAnswer(i)}`;
+  }
+  if (ok) cqRight++; else cqMissed.push(i);
+  fb.className = "q-fb " + (ok ? "good" : "bad"); fb.innerHTML = msg;
+  cqLock();
+});
+cq("cq-reveal").addEventListener("click", () => {
+  if (cqAwait) return;
+  const i = cqQ[cqPos].i;
+  cqMissed.push(i);
+  cq("cq-fb").className = "q-fb bad"; cq("cq-fb").innerHTML = `Here's the answer: ${cqAnswer(i)}`;
+  cqLock();
+});
+function cqFinish() {
+  cq("cq-play").hidden = true; cq("cq-sum").hidden = false;
+  cq("cq-final").textContent = `${cqRight} / ${cqQ.length}`;
+  cq("cq-missed-label").textContent = cqMissed.length ? `You missed ${cqMissed.length}:` : "Perfect round. You got every one.";
+  cq("cq-missed").innerHTML = cqMissed.map(i => `<span>${fHTML(i)} · ${i.names[0]}</span>`).join("");
+  cq("cq-retry").hidden = !cqMissed.length;
+}
+cq("cq-retry").addEventListener("click", () => { cqStart(cqMissed); cq("cq-input").focus(); });
+cq("cq-restart").addEventListener("click", () => { cqStart(cqPool()); cq("cq-input").focus(); });
+cq("cq-set").addEventListener("change", () => { renderIons(); cqStart(cqPool()); });
+cq("cq-mode").addEventListener("change", () => cqStart(cqPool()));
+cq("cq-old").addEventListener("change", () => cqStart(cqPool()));
+cq("cq-hide").addEventListener("change", ev => {
+  ionList.classList.toggle("hide-ans", ev.target.checked);
+  ionList.querySelectorAll(".ion.show").forEach(t => t.classList.remove("show"));
+});
+renderIons();
+cqStart(cqPool());
 </script>
 </body>
 </html>

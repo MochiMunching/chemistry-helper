@@ -10,5 +10,7 @@ An interactive periodic table (`index.html`) that runs entirely in the browser, 
 - Highlight elements by category or by atomic number in groups of 20.
 - Flashcards built from a category or an atomic-number range, in either direction (symbol to name, or name to symbol), with a picture cue for each element.
 - A typed-answer quiz that keeps score and lets you retry the ones you missed.
+- A cations section for memorizing the 35 common cations by name, symbol and charge: charge rules, a study list you can hide to self-test, and a quiz in both directions (name to formula, formula to name) that accepts older names like ferrous and cupric.
+- A light/dark theme switch.
 
 To run it locally, open `index.html` in any web browser.
